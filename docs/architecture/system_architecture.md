@@ -1,4 +1,6 @@
-# System Architecture
+# Systemarchitektur
+
+> **Hinweis:** Die Kapitel 1 und 2 sind noch nicht ausgearbeitet und folgen in einem separaten Schritt.
 
 ## 3. High-Level-System
 
@@ -19,7 +21,7 @@ Zu den zentralen Aufgaben gehören:
 - Ausführung der Missions- und Aufnahmelogik
 - Planung geeigneter Bewegungsziele
 - Auswertung von Umgebungsinformationen zur Hinderniserkennung
-- Überwachung des Systemzustands und übergeordneter Sicherheitsfunktionen
+- Überwachung des Systemzustands und übergeordnete Sicherheitsfunktionen
 - Kommunikation mit der Benutzeroberfläche und Verwaltung relevanter Systemdaten
 
 Die Aufgabenverteilung zwischen High-Level und Low-Level ist dabei klar abgegrenzt:
@@ -216,151 +218,149 @@ Simulationen und aufgezeichnete Sensordaten können ergänzend genutzt werden, u
 
 ---
 
-# Low-Level Controller
+## 4. Low-Level-System
 
-Pixhawk / STM32
+Das Low-Level-System bildet die hardwarenahe Steuerungs- und Regelungsebene der Unterwasserplattform. Es setzt die vom High-Level-System vorgegebenen Bewegungsziele unmittelbar um.
 
-Aufgaben:
+Zu den vorgesehenen Aufgaben gehören:
 
-- Stabilisierung
-- Sensorfusion
-- Thrustersteuerung
-- Echtzeitregelung
+- Echtzeitnahe Verarbeitung der für die Regelung relevanten Sensordaten
+- Lagestabilisierung und Tiefenregelung
+- Regelung der Fahrzeugbewegung
+- Ansteuerung der Thruster
+- Überwachung der angeschlossenen Sensoren und Aktoren
+- Ausführung der grundlegenden Sicherheitsfunktionen (siehe Abschnitt 4.2)
 
----
+Die konkrete Schnittstelle zwischen High-Level- und Low-Level-System wird im weiteren Entwicklungsverlauf spezifiziert.
 
-# Sensorsysteme
+### 4.1 Firmware- und Hardwarebasis
 
-- IMU
-- Tiefensensor
-- Kamerasystem
+Als Ausgangsbasis für den ersten Demonstrator ist die Open-Source-Firmware ArduSub auf einer Pixhawk-kompatiblen Steuerplatine vorgesehen.
 
----
+Begründung:
 
-# Kamerasystem
+- ArduSub ist eine etablierte Firmware für Unterwasserfahrzeuge und stellt grundlegende Funktionen wie Lagestabilisierung, Tiefenregelung, Thrusteransteuerung und Failsafe-Funktionen bereits bereit.
+- ArduSub unterstützt eine Thrusterkonfiguration mit vier horizontal schräg angeordneten und zwei vertikalen Thrustern, die der vorgesehenen Antriebskonfiguration (Kapitel 7) entspricht.
+- Der Einsatz entspricht dem Projektgrundsatz, auf bewährte Komponenten zurückzugreifen, sofern eine Eigenentwicklung keinen unmittelbaren Mehrwert bietet.
 
-Dual-Kamera-Architektur:
+Ob ArduSub die Anforderungen des autonomen Betriebs erfüllt, insbesondere die Übernahme von Bewegungsvorgaben durch das High-Level-System, ist im Rahmen der Einzelvalidierung zu prüfen.
 
-## Video-Kamera
+Reicht der Funktionsumfang nicht aus, soll ArduSub zunächst über die vorhandenen Konfigurations- und Erweiterungsmöglichkeiten angepasst werden. Eine eigene, angepasste Firmware-Variante auf Basis von ArduSub ist als nachrangige Option vorgesehen.
 
-- optimiert für Bildqualität
-- feste Belichtung
-- cineastischer Fokus
+### 4.2 Grundlegende Sicherheitsfunktionen (Failsafe)
 
-## Tracking-Kamera
+Das Low-Level-System muss unabhängig vom High-Level-System einen sicheren Fahrzeugzustand herstellen können.
 
-- optimiert für Tracking
-- spätere adaptive Belichtung möglich
+Hintergrund: Das High-Level-System läuft auf einem Einplatinenrechner mit umfangreicher Software, unter anderem Computer Vision und ROS 2. Ein Ausfall oder Hängenbleiben dieser Ebene darf nicht dazu führen, dass zuletzt empfangene Bewegungsvorgaben unkontrolliert weiter ausgeführt werden.
 
----
+Mögliche Auslöser, die zu spezifizieren sind:
 
-# Beleuchtung
+- Ausfall des High-Level-Systems beziehungsweise Ausbleiben gültiger Bewegungsvorgaben
+- Wassereintritt in das Druckgehäuse
+- Kritischer Energiezustand
+- Überschreiten einer zulässigen Tiefe
+- Unzuverlässige Lageschätzung
 
-Gemeinsames LED-System:
+Dabei ist zu berücksichtigen, dass ein reines Lebenszeichen des High-Level-Rechners nicht belegt, dass auch gültige Bewegungsvorgaben erzeugt werden.
 
-- versetzte Positionierung
-- Reduktion von Backscatter
+Die konkreten Reaktionen, Zeitgrenzen und das Zusammenspiel mit den übergeordneten Sicherheitsfunktionen des High-Level-Systems (Abschnitt 3.5) werden im weiteren Entwicklungsverlauf festgelegt.
 
----
+## 5. Sensorsysteme
 
-# Antriebssystem
+Die Sensorik stellt die Messdaten für Zustandsbestimmung, Regelung, Umgebungswahrnehmung und Systemüberwachung bereit.
 
-6-Thruster-Konfiguration:
+Bisher vorgesehene beziehungsweise zu untersuchende Sensoren:
 
-## Horizontal
+**Fahrzeugzustand**
 
-4 Thruster im X-Layout
+- **IMU:** Erfassung von Beschleunigungen und Drehraten zur Bestimmung von Bewegung und Orientierung der Plattform.
+- **Drucksensor:** Bestimmung der aktuellen Tauchtiefe über den Umgebungsdruck.
 
-Funktionen:
+**Umgebungswahrnehmung**
 
-- Vortrieb
+- **Sonar:** Umgebungswahrnehmung und Hinderniserkennung (siehe Abschnitt 3.5).
+
+**Systemüberwachung**
+
+- **Leckagesensor:** Erkennung von Wassereintritt in das Druckgehäuse.
+- **Gehäuseinnendruck:** Überwachung des Drucks im Gehäuse (zu untersuchen).
+
+**Positionsreferenz an der Oberfläche**
+
+- **GPS:** Erfassung einer Positionsreferenz an der Wasseroberfläche. GPS ist nicht als Unterwasser-Positionssystem vorgesehen.
+
+Tracking-Kamera, Videokamera und ein mögliches Beacon-System sind in Abschnitt 3.3 beschrieben.
+
+Die konkrete Sensorauswahl, Messbereiche, Genauigkeiten und die Einbindung in die Steuerungsarchitektur sind noch festzulegen.
+
+## 6. Beleuchtung
+
+Die funktionale Aufteilung des Kamerasystems ist in Abschnitt 3.3 beschrieben. Dieses Kapitel behandelt die Beleuchtung.
+
+Vorgesehen ist ein gemeinsames LED-System für Video- und Tracking-Kamera.
+
+Eine versetzte Anordnung der Lichtquellen relativ zu den Kameras soll Rückstreuungen an Schwebstoffen im Wasser (Backscatter) reduzieren.
+
+Die Beleuchtung beeinflusst sowohl die Videoaufzeichnung als auch die Bildverarbeitung der Tracking-Kamera. Wie Beleuchtung und Belichtung beider Kameras aufeinander abgestimmt werden, ist noch offen.
+
+Anzahl, Leistung, Ausrichtung und Positionierung der LEDs sind noch zu bestimmen.
+
+## 7. Antriebssystem
+
+Für die Bewegung der Plattform ist derzeit eine Konfiguration mit sechs Thrustern vorgesehen.
+
+### 7.1 Horizontale Thruster
+
+Vier horizontal angeordnete Thruster in einer X-Konfiguration.
+
+Vorgesehene Bewegungsfunktionen:
+
+- Vorwärts- und Rückwärtsbewegung
 - Seitwärtsbewegung
-- Rotation
+- Rotation um die Hochachse
 
-## Vertikal
+### 7.2 Vertikale Thruster
 
-2 Thruster
+Zwei vertikal angeordnete Thruster.
 
-Funktionen:
+Vorgesehene Bewegungsfunktionen:
 
-- Tiefenkontrolle
-- Stabilisierung
+- Auf- und Abwärtsbewegung
+- Tiefenregelung
+- Lagekorrektur um eine Drehachse
 
----
+Mit zwei vertikalen Thrustern kann neben der Vertikalbewegung nur eine Drehachse aktiv geregelt werden: je nach Anordnung das Rollen (links/rechts) oder das Nicken (vorne/hinten). Die andere Achse wird durch die passive Stabilität (Abschnitt 8.1) stabilisiert. Die Anordnung ist noch festzulegen.
 
-# Stabilitätskonzept
+Die sechs Thruster bilden den derzeitigen Konzeptstand. Auslegung, Positionierung, Leistungsdimensionierung und Ansteuerung sind noch zu validieren.
 
-- passiv stabil
-- Schwerpunkt unter Auftriebspunkt
-- keine aggressive Regelung
+## 8. Stabilitätskonzept, Tarierung und Variable Buoyancy System (VBS)
 
----
+### 8.1 Passive Stabilität
 
-# Variable Buoyancy System (VBS)
+Die Plattform soll bereits durch ihre mechanische Auslegung eine möglichst hohe passive Stabilität aufweisen.
 
-## Konzept
+Dazu ist vorgesehen, den Schwerpunkt unterhalb des Auftriebsschwerpunkts anzuordnen. Dadurch entsteht ein rückstellendes Moment bei Lageänderungen.
 
-Geplantes zentrales Auftriebssystem zur präzisen Tiefenkontrolle.
+Ziel ist eine stabile Plattform mit möglichst geringem Regelungsaufwand für die Lagestabilisierung.
 
-Ziele:
+### 8.2 Tarierung
 
-- leises Auf- und Absteigen
-- reduzierte Thrusterlast
-- geringerer Energieverbrauch
-- weichere Kamerabewegungen
-- stabilere Filmaufnahmen
+Die Plattform soll in einer Referenztiefe von etwa 5 bis 10 m neutral tariert sein. Der genaue Wert ist noch festzulegen.
 
----
+Ändert sich das Volumen der Plattform mit dem Umgebungsdruck anders als das des umgebenden Wassers, gilt die Neutraltarierung nur in der Nähe dieser Referenztiefe. Wie stark sich der Auftrieb über den Tiefenbereich ändert, ist zu bestimmen.
 
-# Geplante Umsetzung
+Bei Neutraltarierung führt ein Abschalten der Thruster nicht zu einem selbstständigen Auftauchen. Ein Auftauchen im Fehlerfall muss daher aktiv erfolgen. Wie sich die Plattform bei vollständigem Energieausfall verhält und wie sie in diesem Fall geborgen werden kann, ist noch offen.
 
-- zentrales Bladder-System
-- Position im Heckbereich
-- Arbeitsmedium: Wasser
-- Volumenänderung ca. 300 ml
+### 8.3 Variable Buoyancy System (VBS)
 
----
+Für spätere Entwicklungsstufen ist ein Variable Buoyancy System (VBS) vorgesehen. Es soll den Auftrieb gezielt verändern und dadurch ruhigere und energieeffizientere Tiefenänderungen ermöglichen.
 
-# Betriebsstrategie
+Bisheriger, noch nicht validierter Konzeptansatz: eine zentrale Blase im Heckbereich mit Wasser als Arbeitsmedium und einer Volumenänderung von etwa 300 ml.
 
-## MVP
+Das VBS ist nicht Bestandteil des ersten Demonstrators. Dort erfolgen Tiefenänderungen ausschließlich über die vertikalen Thruster. Eine spätere Kombination von VBS (langsame Auftriebsänderungen) und vertikalen Thrustern (dynamische Korrekturen) ist zu untersuchen.
 
-Das MVP verwendet ausschließlich:
+Details: [VBS-Konzept](../mechanics/vbs_concept.md)
 
-- vertikale Thruster
-- passive Stabilität
+## 9. Weiterentwicklung
 
-Das VBS ist zunächst nicht integriert.
-
----
-
-## Spätere Versionen
-
-Kombinierter Betrieb:
-
-- VBS = grobe Tiefenregelung
-- vertikale Thruster = Feinregelung
-
----
-
-# Vorteile
-
-- leisere Bewegung
-- bessere Energieeffizienz
-- reduzierte Turbulenzen
-- natürlicheres Bewegungsverhalten
-- verbesserte Videoqualität
-
----
-
-# Langfristige Vision
-
-Das VBS soll das System langfristig näher an ein echtes AUV bringen und die Unterwasserbewegung deutlich effizienter und ruhiger machen.
-
-# Zukunft
-
-Spätere Erweiterungen:
-
-- VBS
-- KI-Tracking
-- Sicherheitsfunktionen
+Mögliche Erweiterungen nach dem ersten Demonstrator, darunter das VBS, weiterentwickeltes Tauchertracking und erweiterte Umgebungswahrnehmung, sind in der [Projekt-Roadmap](../../ROADMAP.md) (Phase 6) beschrieben. Sie werden auf Grundlage der Ergebnisse der Demonstratorstufen priorisiert.
