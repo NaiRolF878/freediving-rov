@@ -1,131 +1,71 @@
 # Autonomous Freediving ROV
 
-> Entwicklung einer autonomen Unterwasserdrohne für Freediver und Gerätetaucher.
+> Entwicklung einer autonomen Unterwasserplattform, die Freediver und Gerätetaucher begleitet und eigenständig Videoaufnahmen erstellt.
 
----
+## Vision
 
-## Projektvision
+Die Plattform soll einen Taucher unter Wasser erkennen, seine relative Position bestimmen und ihre eigene Bewegung an einem gewünschten Aufnahmeziel ausrichten. Als zusätzliche Kameraplattform soll sie neue Perspektiven ermöglichen.
 
-Ziel dieses Projekts ist die Entwicklung einer autonomen Unterwasserplattform, die Taucher selbstständig begleitet und hochwertige Videoaufnahmen erstellt.
+Die Plattform ersetzt weder einen Buddy noch einen erforderlichen Sicherheits- oder Sicherungstaucher.
 
-Langfristig soll daraus eine modulare Plattform entstehen, die folgende Bereiche vereint:
+Vorgesehene Aufnahmemodi:
 
-- Autonome Filmaufnahmen
-- Intelligentes Tauchertracking
-- Trainingsanalyse
-- KI-gestützte Auswertung
-- optionale Sicherheitsassistenz
+- **Freediving – Deep Dive:** überwiegend vertikale Tauchgänge
+- **Freediving – Streckentauchen:** überwiegend horizontale Tauchgänge
+- **Spaßmodus – Freediving und Scuba:** freie Aufnahmen von Taucher und Umgebung
 
----
+## Entwicklungsansatz
 
-## Projektziele
+Erster Meilenstein ist ein realer Unterwasserdemonstrator in einer kontrollierten Umgebung, beispielsweise einem Becken. Er wird in drei aufeinander aufbauenden Stufen entwickelt:
 
-### MVP (Version 1)
+1. **Wahrnehmung bei manueller Steuerung:** den Taucher erkennen und seine relative Position bestimmen.
+2. **Autonomes Folgen:** den erkannten Taucher selbstständig begleiten.
+3. **Autonomes Folgen mit Kollisionsvermeidung:** die Umgebung aktiv berücksichtigen und Kollisionen vermeiden.
 
-- Markerbasiertes Tracking
-- Stabiler Follow-Modus
-- Videoaufnahme
-- Datenaufzeichnung
-- Modulare Softwarearchitektur
+Software und Hardware werden möglichst früh einzeln validiert und anschließend schrittweise zu einem Gesamtsystem integriert.
 
-### Zukünftige Erweiterungen
+## Grundprinzipien
 
-- Visual Tracking
-- Sonar-assisted Tracking
-- Markerfreies Tracking
-- KI-gestützte Tauchererkennung
-- Variable Buoyancy System (VBS)
-- Trainingsanalyse
-- Gesture Control
-- Safety Features
+- **Sicherheit vor Aufnahmequalität:** Kollisionsvermeidung hat immer Vorrang vor der gewünschten Kameraposition.
+- **Schrittweise Validierung:** Funktionen und Komponenten werden einzeln getestet, bevor sie integriert werden.
+- **Modularität und Erweiterbarkeit:** Komponenten sollen austauschbar sein; weitere Funktionen und Aufnahmemodi sollen ergänzt werden können.
+- **Standardkomponenten vor Eigenentwicklung:** Eigenentwicklung dort, wo sie für die Kernfunktionen einen Mehrwert bietet.
+- **Nachvollziehbare Entwicklung:** Entscheidungen und Erkenntnisse werden öffentlich dokumentiert.
 
----
+## Aktueller Stand
 
-## Tracking-Konzept
+Das Projekt befindet sich in der Konzept- und Architekturphase (Roadmap Phase 0). Aktuell werden die Projektentscheidungen konsolidiert und die Systemarchitektur vorbereitet.
 
-Das System verfolgt einen hybriden Ansatz:
+Entschiedene Punkte, Annahmen und offene Fragen sind im [Projektstatus](docs/PROJECT_STATUS.md) festgehalten.
 
-1. Marker Tracking
-2. Visual Tracking
-3. Sonar-assisted Tracking
-4. Motion Prediction
+## Dokumentation
 
-Dadurch soll auch bei kurzzeitigem Markerverlust ein stabiles Tracking gewährleistet werden.
-
----
-
-## Hardware-Konzept
-
-- Druckkörper für ca. 100 m Einsatztiefe
-- 6-Thruster-Konfiguration
-- Dual-Kamera-System
-- Passive Stabilisierung
-- spätere VBS-Integration
-- Sonarsystem als zukünftige Erweiterung
-
----
-
-## Software-Architektur
-
-### High-Level
-
-- ROS2
-- OpenCV
-- Tracking
-- State Machine
-- Logging
-
-### Low-Level
-
-- Pixhawk
-- ArduPilot / ArduSub
-- MAVLink
-- Sensorfusion
-- Thrustersteuerung
-
----
-
-## Aktueller Entwicklungsstand
-
-Das Projekt befindet sich aktuell in der Architektur- und Konzeptphase.
-
-Aufgrund der anstehenden Klausurphase wird die aktive Entwicklung vorübergehend reduziert.
-
-Der nächste Entwicklungsschritt ist die Implementierung der Softwarearchitektur auf Basis von ROS2.
-
----
+| Dokument | Inhalt |
+|---|---|
+| [Projektstatus](docs/PROJECT_STATUS.md) | Entscheidungen, Annahmen, offene Fragen, Demonstratorstufen |
+| [Roadmap](ROADMAP.md) | Entwicklungsphasen |
+| [Systemarchitektur](docs/architecture/system_architecture.md) | Technische Systembeschreibung |
+| [Entscheidungen](docs/decisions/) | Begründungen einzelner Entscheidungen (ADRs) |
+| [Über das Projekt](docs/project/about_the_project.md) | Hintergrund und Entstehung |
 
 ## Repository-Struktur
-/docs Dokumentation
-/software High-Level Software
-/firmware Low-Level Firmware
-/hardware Mechanik & Elektronik
-/simulations Simulationen
-/datasets Trainings- und Testdaten
 
-
----
+| Ordner | Inhalt |
+|---|---|
+| `docs/` | Dokumentation |
+| `software/` | High-Level-Software |
+| `firmware/` | Low-Level-Firmware |
+| `hardware/` | Mechanik und Elektronik |
+| `simulations/` | Simulationen |
+| `datasets/`, `test_data/` | Trainings- und Testdaten |
+| `tools/` | Hilfswerkzeuge |
 
 ## Projektcharakter
 
-Dieses Projekt wird als technisches Nebenprojekt parallel zum Studium entwickelt.
+Das Projekt ist ein technisches Nebenprojekt parallel zum Masterstudium Robotik und KI. Es verbindet Robotik, Computer Vision, Unterwassertechnik, autonome Systeme und System Engineering.
 
-Schwerpunkte:
+Technischer Austausch sowie Educational- und Hardware-Support sind willkommen.
 
-- Robotik
-- Unterwassertechnik
-- Computer Vision
-- System Engineering
-- Autonome Systeme
+## Lizenz
 
----
-
-## Unterstützung
-
-Technischer Austausch sowie Educational- und Hardware-Support sind jederzeit willkommen.
-
----
-
-## Status
-
-**Early Development**
+[MIT](LICENSE)
