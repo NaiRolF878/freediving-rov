@@ -97,14 +97,9 @@ Sanftere Tiefenänderungen verbessern die Stabilität der Videoaufnahmen.
 
 # Integration ins Gesamtsystem
 
-## MVP
+## Erster Demonstrator
 
-Nicht Bestandteil des MVP.
-
-Das MVP verwendet ausschließlich:
-
-- passive Stabilität
-- vertikale Thruster
+Das VBS ist nicht Bestandteil des ersten Demonstrators, siehe [ADR 003](../decisions/003-vbs-nicht-im-ersten-demonstrator.md).
 
 ---
 

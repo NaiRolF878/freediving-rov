@@ -365,7 +365,7 @@ Für spätere Entwicklungsstufen ist ein Variable Buoyancy System (VBS) vorgeseh
 
 Bisheriger, noch nicht validierter Konzeptansatz: eine zentrale Blase im Heckbereich mit Wasser als Arbeitsmedium und einer Volumenänderung von etwa 300 ml.
 
-Das VBS ist nicht Bestandteil des ersten Demonstrators. Dort erfolgen Tiefenänderungen ausschließlich über die vertikalen Thruster. Eine spätere Kombination von VBS (langsame Auftriebsänderungen) und vertikalen Thrustern (dynamische Korrekturen) ist zu untersuchen.
+Das VBS ist nicht Bestandteil des ersten Demonstrators (siehe [ADR 003](../decisions/003-vbs-nicht-im-ersten-demonstrator.md)). Dort erfolgen Tiefenänderungen ausschließlich über die vertikalen Thruster. Eine spätere Kombination von VBS (langsame Auftriebsänderungen) und vertikalen Thrustern (dynamische Korrekturen) ist zu untersuchen.
 
 Details: [VBS-Konzept](../mechanics/vbs_concept.md)
 

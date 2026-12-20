@@ -8,6 +8,7 @@ In diesem Verzeichnis werden wichtige technische Entscheidungen dokumentiert. Zi
 |---|---|---|
 | [001](001-dual-kamera-system.md) | Dual-Kamera-System | Angenommen |
 | [002](002-multi-sensor-tracking.md) | Multi-Sensor-Tracking des Tauchers | Angenommen |
+| [003](003-vbs-nicht-im-ersten-demonstrator.md) | Kein VBS im ersten Demonstrator | Angenommen |
 
 ## Vorgehen
 
