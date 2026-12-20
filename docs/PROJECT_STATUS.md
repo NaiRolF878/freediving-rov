@@ -207,6 +207,10 @@ Insbesondere gilt:
 
 Das Verhalten bei Zielverlust soll über eine definierte Sicherheitsroutine geregelt werden.
 
+Das Low-Level-System muss unabhängig vom High-Level-System einen sicheren Fahrzeugzustand herstellen können (Failsafe). Auslöser und Reaktionen sind noch zu spezifizieren.
+
+Referenz: `docs/architecture/system_architecture.md`, Abschnitt 4.2
+
 ### Positionsreferenz und Rückkehrkonzept
 
 Für spätere Sicherheits- und Rückkehrfunktionen soll eine pragmatische Positionsreferenz untersucht werden.
@@ -234,11 +238,14 @@ Die folgenden Punkte sind noch nicht als technisch validierte oder endgültig fe
 - kompakte Bauform,
 - vorgesehene Sechs-Thruster-Konfiguration,
 - Einsatz einer übergeordneten Recheneinheit mit ROS 2,
-- mögliche Nutzung von Pixhawk und ArduSub für die untergeordnete Fahrzeugsteuerung,
+- bevorzugte Nutzung von ArduSub auf einer Pixhawk-kompatiblen Steuerplatine für die untergeordnete Fahrzeugsteuerung,
 - passive Stabilisierung,
+- leicht positive Tarierung, damit die Plattform bei einem Ausfall selbstständig aufsteigt,
 - spätere Erweiterbarkeit um ein Variable Buoyancy System (VBS).
 
-Auch die endgültliche Auswahl der Recheneinheit, der Sensoren, des Antriebssystems und weiterer Hardwarekomponenten steht noch aus.
+Auch die endgültige Auswahl der Recheneinheit, der Sensoren, des Antriebssystems und weiterer Hardwarekomponenten steht noch aus.
+
+Details zu diesen Annahmen sind in `docs/architecture/system_architecture.md` beschrieben.
 
 Komponentenwahl, Leistungsfähigkeit und technische Machbarkeit müssen im weiteren Entwicklungsverlauf überprüft werden.
 
