@@ -335,6 +335,8 @@ Vorgesehene Bewegungsfunktionen:
 
 Mit zwei vertikalen Thrustern kann neben der Vertikalbewegung nur eine Drehachse aktiv geregelt werden: je nach Anordnung das Rollen (links/rechts) oder das Nicken (vorne/hinten). Die andere Achse wird durch die passive Stabilität (Abschnitt 8.1) stabilisiert. Die Anordnung ist noch festzulegen.
 
+Für die Thruster werden derzeit Komponenten von Blue Robotics bevorzugt betrachtet. Eine Festlegung ist noch nicht erfolgt.
+
 Die sechs Thruster bilden den derzeitigen Konzeptstand. Auslegung, Positionierung, Leistungsdimensionierung und Ansteuerung sind noch zu validieren.
 
 ## 8. Stabilitätskonzept, Tarierung und Variable Buoyancy System (VBS)
