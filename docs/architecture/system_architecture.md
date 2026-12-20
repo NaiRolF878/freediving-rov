@@ -89,7 +89,7 @@ Für die Tauchererkennung wird eine dedizierte Tracking-Kamera verwendet. Diese 
 
 Als ergänzende Informationsquelle wird ein Beacon-System betrachtet. Die Kombination aus Kamera und Beacon stellt derzeit eine bevorzugte Entwicklungsrichtung dar, sofern sich eine technisch geeignete Umsetzung realisieren lässt.
 
-Ein visueller Marker kann insbesondere für erste Funktionstests unter kontrollierten Bedingungen, beispielsweise im Schwimmbecken, eingesetzt werden. Im weiteren Entwicklungsverlauf soll untersucht werden, ob ein Beacon den Marker ersetzen oder die kamerabasierte Erkennung sinnvoll ergänzen kann.
+Ein visueller Marker ist für den ersten Demonstrator als Ausweichlösung vorgesehen. Die Entwicklungsreihenfolge der Tracking-Funktionen ist im Projektstatus beschrieben.
 
 Die konkrete Tracking-Technologie und deren Zusammenspiel bleiben zunächst offen.
 

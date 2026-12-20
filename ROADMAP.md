@@ -172,7 +172,7 @@ Mögliche Entwicklungsrichtungen sind:
 - Erweiterung und Verfeinerung der Aufnahmemodi,
 - Tests und Erweiterungen im Freiwasser,
 - Verbesserung der Trackingverfahren,
-- markerfreie oder weiterentwickelte visuelle Tauchererkennung,
+- Weiterentwicklung der visuellen Personen- und Tauchererkennung,
 - Erweiterung der autonomen Navigationsfähigkeiten,
 - Variable Buoyancy System,
 - weitere Sicherheitsfunktionen,

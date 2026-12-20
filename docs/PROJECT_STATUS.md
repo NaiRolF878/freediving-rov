@@ -187,7 +187,12 @@ Kamerabasierte Wahrnehmung und ein zusätzlicher Beacon am Taucher bilden derzei
 
 Die konkrete technische Umsetzung des Beacon-Systems ist noch offen.
 
-Ein visueller Marker ist derzeit nicht als verbindlicher Bestandteil des Systems festgelegt. Seine mögliche Rolle im weiteren Projektverlauf bleibt offen.
+Die Tracking-Funktionen werden schrittweise eingeführt, damit Fehler eindeutig einer Komponente zugeordnet werden können:
+
+1. Zunächst wird die Lokalisierung des Tauchers über das Beacon entwickelt und mit einer begrenzten Anzahl von Personen in der Nähe des zu filmenden Tauchers getestet.
+2. Anschließend wird die allgemeine Personen- und Objekterkennung der Kamera ergänzt, spätestens vor Stufe 2.
+
+Als Ausweichlösung für den ersten Demonstrator ist ein visueller Marker am Taucher vorgesehen. Er kommt zum Einsatz, falls das Beacon nicht rechtzeitig verfügbar ist oder unter den Testbedingungen im Becken nicht ausreichend funktioniert. Der Marker hält die kamerabasierte Lokalisierung auch ohne Beacon und ohne Personenerkennung testbar. Ob er über den ersten Demonstrator hinaus eine Rolle spielt, ist offen.
 
 ### Sonar und Umgebungswahrnehmung
 
@@ -299,14 +304,13 @@ Beispiele:
 
 ### Tauchertracking
 
-- Welches konkrete Trackingverfahren wird für den ersten Demonstrator verwendet?
 - Welche technische Lösung kann als Beacon am Taucher eingesetzt werden?
 - Welche Messgrößen liefert das Beacon-System tatsächlich?
 - Wie werden Kameradaten und Beacon-Informationen kombiniert?
 - Welche Genauigkeit und Aktualisierungsrate werden für die einzelnen Demonstratorstufen benötigt? Maßgeblich sind der Filmabstand und der Sicherheitsabstand zum Taucher.
 - Wie genau lässt sich der Taucher ohne Sichtkontakt mit Beacon, Sonar und Bewegungsvorhersage lokalisieren?
 - Wie genau muss das Beacon sein, um den vorgesehenen Taucher bei mehreren Personen im Wasser eindeutig zuzuordnen?
-- Welche Rolle kann ein visueller Marker gegebenenfalls übernehmen?
+- Nach welchen Kriterien wird für den ersten Demonstrator auf den Marker als Ausweichlösung umgestellt?
 - Wie erfolgt die Wiedererkennung nach einem Trackingverlust?
 
 ### Autonomes Folgen und Aufnahmekonzept

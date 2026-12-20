@@ -14,10 +14,6 @@ Jede Information wird an genau einer Stelle gepflegt. Andere Dokumente verweisen
 | [VBS-Konzept](mechanics/vbs_concept.md) | Detailkonzept Variable Buoyancy System |
 | [Über das Projekt](project/about_the_project.md) | Hintergrund und Entstehung |
 
-## Hinweis zum Tracking
-
-Die Dokumente im Ordner [tracking](tracking/) entsprechen nicht mehr dem aktuellen Stand und werden überarbeitet. Maßgeblich sind derzeit der Projektstatus, Abschnitt 3.3 der Systemarchitektur und [ADR 002](decisions/002-multi-sensor-tracking.md).
-
 ## Regeln
 
 - Neue Inhalte werden dem zuständigen Dokument zugeordnet. Passt ein Thema in keines, wird ein eigenes Detailkonzept angelegt und hier eingetragen.
