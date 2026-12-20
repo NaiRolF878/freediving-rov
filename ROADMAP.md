@@ -176,6 +176,8 @@ Mögliche Entwicklungsrichtungen sind:
 - Erweiterung der autonomen Navigationsfähigkeiten,
 - Variable Buoyancy System,
 - weitere Sicherheitsfunktionen,
+- Gestensteuerung, beispielsweise Befehle des Tauchers über Handzeichen,
+- Assistenzfunktionen zur besseren Einschätzung der Tauchsituation (kein Ersatz für Buddy oder Sicherungstaucher),
 - spätere Trainings- und Analysefunktionen.
 
 Die konkreten Erweiterungen werden auf Grundlage der Ergebnisse der vorherigen Demonstratorstufen priorisiert.
