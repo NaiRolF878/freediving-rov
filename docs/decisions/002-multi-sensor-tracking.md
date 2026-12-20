@@ -499,6 +499,28 @@ Die grundlegende Rollenverteilung lautet:
 
 ---
 
+# Ergänzung (Dezember 2026): Einsatzsituationen und Genauigkeit
+
+Die Anforderungen an die Lokalisierung des Tauchers hängen davon ab, ob Sichtkontakt besteht und wie weit der Taucher entfernt ist. Die Genauigkeitsanforderung gilt für die gemeinsame Schätzung aller Sensoren, nicht für jeden Sensor einzeln.
+
+| Situation | Ziel | Anforderung an die Lokalisierung | Hauptsächlich beteiligte Sensoren |
+|---|---|---|---|
+| Nahbereich mit Sichtkontakt | Filmen und Sicherheitsabstand einhalten | Hohe Genauigkeit von Richtung und Entfernung | Kamera, Sonar |
+| Nahbereich ohne Sichtkontakt | Sicherheitsabstand einhalten und den Taucher wieder ins Sichtfeld der Kamera bringen | Richtung genau genug, um den Taucher durch eine Drehung der Plattform wieder ins Sichtfeld zu bringen; Entfernung genau genug, um den Sicherheitsabstand einzuhalten | Beacon, Sonar, Bewegungsvorhersage |
+| Fernbereich | Taucher wiederfinden und sich annähern | Grobe Richtung und Entfernung | Beacon |
+
+Befinden sich mehrere Personen im Wasser, muss die Plattform den vorgesehenen Taucher eindeutig zuordnen. Eine allgemeine Personen- und Objekterkennung der Kamera erkennt Personen im Bild und unterscheidet sie von anderen Objekten wie Fischen. Einzelne Personen kann sie jedoch nicht zuverlässig unterscheiden, da Ausrüstung und Erscheinungsbild ähnlich sein und sich von Tauchgang zu Tauchgang ändern können. Die Zuordnung erfolgt daher über das Beacon, insbesondere zu Beginn, bei sich kreuzenden Wegen und nach einem Verlust des Sichtkontakts. Daraus folgt eine Anforderung an das Beacon: Seine Messung muss genau genug sein, um den vorgesehenen Taucher von benachbarten Personen zu unterscheiden.
+
+Maßgeblich für die Genauigkeit im Nahbereich sind der Filmabstand und der Sicherheitsabstand zum Taucher, beim Streckentauchen beispielsweise jeweils etwa 1,5 bis 2 m. Der Fehler der Entfernungsschätzung muss deutlich kleiner sein als der Sicherheitsabstand.
+
+Nimmt die Unsicherheit der Schätzung zu, soll die Plattform einen größeren Abstand zum Taucher einhalten.
+
+Liefert ein Beacon eine Richtungsinformation, nimmt der resultierende Positionsfehler mit abnehmender Entfernung ab. Ein Beacon mit begrenzter Richtungsgenauigkeit kann daher im Nahbereich deutlich genauer sein als im Fernbereich. Welche Messgrößen ein geeignetes Beacon liefert, ist noch offen.
+
+Konkrete Zahlenwerte für die Genauigkeit werden im weiteren Entwicklungsverlauf festgelegt.
+
+---
+
 # Vorteile
 
 Der Multi-Sensor-Ansatz bietet mehrere Vorteile:

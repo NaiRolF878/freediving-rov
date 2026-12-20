@@ -303,7 +303,9 @@ Beispiele:
 - Welche technische Lösung kann als Beacon am Taucher eingesetzt werden?
 - Welche Messgrößen liefert das Beacon-System tatsächlich?
 - Wie werden Kameradaten und Beacon-Informationen kombiniert?
-- Welche Genauigkeit und Aktualisierungsrate werden für die einzelnen Demonstratorstufen benötigt?
+- Welche Genauigkeit und Aktualisierungsrate werden für die einzelnen Demonstratorstufen benötigt? Maßgeblich sind der Filmabstand und der Sicherheitsabstand zum Taucher.
+- Wie genau lässt sich der Taucher ohne Sichtkontakt mit Beacon, Sonar und Bewegungsvorhersage lokalisieren?
+- Wie genau muss das Beacon sein, um den vorgesehenen Taucher bei mehreren Personen im Wasser eindeutig zuzuordnen?
 - Welche Rolle kann ein visueller Marker gegebenenfalls übernehmen?
 - Wie erfolgt die Wiedererkennung nach einem Trackingverlust?
 
