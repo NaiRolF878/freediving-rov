@@ -16,7 +16,7 @@ Jede Information wird an genau einer Stelle gepflegt. Andere Dokumente verweisen
 
 ## Hinweis zum Tracking
 
-Die Dokumente im Ordner [tracking](tracking/) entsprechen nicht mehr dem aktuellen Stand und werden überarbeitet. Maßgeblich sind derzeit der Projektstatus, Abschnitt 3.3 der Systemarchitektur und ADR 006.
+Die Dokumente im Ordner [tracking](tracking/) entsprechen nicht mehr dem aktuellen Stand und werden überarbeitet. Maßgeblich sind derzeit der Projektstatus, Abschnitt 3.3 der Systemarchitektur und [ADR 002](decisions/002-multi-sensor-tracking.md).
 
 ## Regeln
 

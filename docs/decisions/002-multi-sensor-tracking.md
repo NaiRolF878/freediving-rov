@@ -1,8 +1,8 @@
-# Entscheidung 006 – Multi-Sensor-Tracking des Tauchers
+# ADR 002 – Multi-Sensor-Tracking des Tauchers
 
 ## Status
 
-Aktuell
+Angenommen
 
 ## Kontext
 

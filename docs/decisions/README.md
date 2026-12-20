@@ -1,29 +1,17 @@
 # Architecture Decision Records (ADR)
 
-In diesem Verzeichnis werden wichtige technische Entscheidungen dokumentiert.
+In diesem Verzeichnis werden wichtige technische Entscheidungen dokumentiert. Ziel ist es, nicht nur festzuhalten, was entschieden wurde, sondern vor allem warum.
 
-Ziel ist es, nicht nur festzuhalten, WAS entschieden wurde, sondern vor allem WARUM.
+## Übersicht
 
-## Aktuelle Entscheidungen
+| Nr. | Entscheidung | Status |
+|---|---|---|
+| [001](001-dual-kamera-system.md) | Dual-Kamera-System | Angenommen |
+| [002](002-multi-sensor-tracking.md) | Multi-Sensor-Tracking des Tauchers | Angenommen |
 
-### ADR 001
+## Vorgehen
 
-Dual-Kamera-System
-
-### ADR 002
-
-Hybrides Trackingkonzept
-
-### ADR 003
-
-Variable Buoyancy System nicht Teil des MVP
-
-### ADR 004
-
-Sonar-assisted Tracking
-
----
-
-Weitere Entscheidungen werden im Verlauf der Entwicklung ergänzt.
-
-Die ADR-Struktur orientiert sich an etablierten Engineering- und Softwareprojekten.
+- Ein ADR wird angelegt, wenn eine Entscheidung getroffen wurde und Alternativen abgewogen wurden. Präferenzen ohne Festlegung werden in der Systemarchitektur geführt.
+- Jedes ADR enthält mindestens Status, Kontext, Entscheidung, Begründung und Konsequenzen.
+- Wird eine Entscheidung später geändert, bleibt das ADR erhalten und erhält den Status „Abgelöst durch ADR …“.
+- Neue ADRs erhalten die nächste freie Nummer.

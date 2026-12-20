@@ -162,7 +162,7 @@ Das Projekt verfolgt ein separates Kamerakonzept für Videoaufnahme und technisc
 
 Die Trennung ermöglicht es, die Anforderungen an hochwertige Videoaufnahmen und die technische Wahrnehmung unabhängig voneinander zu betrachten.
 
-Referenz: `docs/decisions/005-dual-camera-selection.md`
+Referenz: `docs/decisions/001-dual-kamera-system.md`
 
 ### Softwareansatz
 

@@ -1,8 +1,8 @@
-# ADR 005 — Auswahl des Dual-Kamera-Systems
+# ADR 001 – Auswahl des Dual-Kamera-Systems
 
 ## Status
 
-Accepted
+Angenommen
 
 ---
 
