@@ -235,15 +235,19 @@ Die konkrete Schnittstelle zwischen High-Level- und Low-Level-System wird im wei
 
 ### 4.1 Firmware- und Hardwarebasis
 
-Als Ausgangsbasis für den ersten Demonstrator ist die Open-Source-Firmware ArduSub auf einer Pixhawk-kompatiblen Steuerplatine vorgesehen.
+Für das Low-Level-System wird derzeit bevorzugt die Open-Source-Firmware ArduSub auf einer Pixhawk-kompatiblen Steuerplatine betrachtet. Eine Festlegung ist noch nicht erfolgt.
 
-Begründung:
+Gründe für diese Präferenz:
 
 - ArduSub ist eine etablierte Firmware für Unterwasserfahrzeuge und stellt grundlegende Funktionen wie Lagestabilisierung, Tiefenregelung, Thrusteransteuerung und Failsafe-Funktionen bereits bereit.
 - ArduSub unterstützt eine Thrusterkonfiguration mit vier horizontal schräg angeordneten und zwei vertikalen Thrustern, die der vorgesehenen Antriebskonfiguration (Kapitel 7) entspricht.
 - Der Einsatz entspricht dem Projektgrundsatz, auf bewährte Komponenten zurückzugreifen, sofern eine Eigenentwicklung keinen unmittelbaren Mehrwert bietet.
 
-Ob ArduSub die Anforderungen des autonomen Betriebs erfüllt, insbesondere die Übernahme von Bewegungsvorgaben durch das High-Level-System, ist im Rahmen der Einzelvalidierung zu prüfen.
+Vor einer Festlegung ist insbesondere zu prüfen:
+
+- ob das High-Level-System auf realer Hardware zuverlässig Bewegungsvorgaben an ArduSub übergeben kann,
+- ob die vorhandenen Failsafe-Funktionen die Anforderungen aus Abschnitt 4.2 abdecken,
+- welche Erweiterungsmöglichkeiten auf der gewählten Steuerplatine zur Verfügung stehen.
 
 Reicht der Funktionsumfang nicht aus, soll ArduSub zunächst über die vorhandenen Konfigurations- und Erweiterungsmöglichkeiten angepasst werden. Eine eigene, angepasste Firmware-Variante auf Basis von ArduSub ist als nachrangige Option vorgesehen.
 
@@ -345,11 +349,13 @@ Ziel ist eine stabile Plattform mit möglichst geringem Regelungsaufwand für di
 
 ### 8.2 Tarierung
 
-Die Plattform soll in einer Referenztiefe von etwa 5 bis 10 m neutral tariert sein. Der genaue Wert ist noch festzulegen.
+Die Plattform soll leicht positiv tariert sein. Bei einem Ausfall der Antriebe oder der Energieversorgung soll sie dadurch selbstständig zur Wasseroberfläche aufsteigen.
 
-Ändert sich das Volumen der Plattform mit dem Umgebungsdruck anders als das des umgebenden Wassers, gilt die Neutraltarierung nur in der Nähe dieser Referenztiefe. Wie stark sich der Auftrieb über den Tiefenbereich ändert, ist zu bestimmen.
+Der positive Auftrieb muss im gesamten Einsatzbereich erhalten bleiben. Maßgeblich sind die maximale Einsatztiefe und die Wasserdichte des Einsatzgewässers. Eine in Süßwasser eingestellte Tarierung ist in Salzwasser deutlich positiver und muss daher je Einsatzgewässer angepasst werden.
 
-Bei Neutraltarierung führt ein Abschalten der Thruster nicht zu einem selbstständigen Auftauchen. Ein Auftauchen im Fehlerfall muss daher aktiv erfolgen. Wie sich die Plattform bei vollständigem Energieausfall verhält und wie sie in diesem Fall geborgen werden kann, ist noch offen.
+Der Auftriebsüberschuss soll so gering wie möglich sein, da er von den vertikalen Thrustern dauerhaft ausgeglichen werden muss. Dies erhöht Energiebedarf und Geräuschentwicklung, insbesondere bei längerem Halten einer konstanten Tiefe. Die Höhe des Auftriebsüberschusses ist noch festzulegen.
+
+Ein späteres VBS (Abschnitt 8.3) kann diesen Zielkonflikt verringern, indem es den Auftrieb in der Arbeitstiefe angleicht. Voraussetzung ist, dass das VBS im Fehlerfall in einen Zustand mit positivem Auftrieb übergeht.
 
 ### 8.3 Variable Buoyancy System (VBS)
 
