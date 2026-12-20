@@ -216,7 +216,7 @@ Das Verhalten bei Zielverlust soll über eine definierte Sicherheitsroutine gere
 
 Das Low-Level-System muss unabhängig vom High-Level-System einen sicheren Fahrzeugzustand herstellen können (Failsafe). Auslöser und Reaktionen sind noch zu spezifizieren.
 
-Referenz: `docs/architecture/system_architecture.md`, Abschnitt 4.2
+Referenz: `docs/decisions/004-failsafe-im-low-level-system.md`
 
 ### Positionsreferenz und Rückkehrkonzept
 

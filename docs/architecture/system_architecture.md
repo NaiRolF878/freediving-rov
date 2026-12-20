@@ -253,7 +253,7 @@ Reicht der Funktionsumfang nicht aus, soll ArduSub zunächst über die vorhanden
 
 ### 4.2 Grundlegende Sicherheitsfunktionen (Failsafe)
 
-Das Low-Level-System muss unabhängig vom High-Level-System einen sicheren Fahrzeugzustand herstellen können.
+Das Low-Level-System muss unabhängig vom High-Level-System einen sicheren Fahrzeugzustand herstellen können (siehe [ADR 004](../decisions/004-failsafe-im-low-level-system.md)).
 
 Hintergrund: Das High-Level-System läuft auf einem Einplatinenrechner mit umfangreicher Software, unter anderem Computer Vision und ROS 2. Ein Ausfall oder Hängenbleiben dieser Ebene darf nicht dazu führen, dass zuletzt empfangene Bewegungsvorgaben unkontrolliert weiter ausgeführt werden.
 
