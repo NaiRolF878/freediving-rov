@@ -194,6 +194,8 @@ Die Tracking-Funktionen werden schrittweise eingeführt, damit Fehler eindeutig 
 
 Als Ausweichlösung für den ersten Demonstrator ist ein visueller Marker am Taucher vorgesehen. Er kommt zum Einsatz, falls das Beacon nicht rechtzeitig verfügbar ist oder unter den Testbedingungen im Becken nicht ausreichend funktioniert. Der Marker hält die kamerabasierte Lokalisierung auch ohne Beacon und ohne Personenerkennung testbar. Ob er über den ersten Demonstrator hinaus eine Rolle spielt, ist offen.
 
+Die Ausweichlösung wird bereits implementiert und während der Tests von Stufe 1 parallel mitgeführt: Die Marker-Erkennung zeichnet ihre Messungen auf, fließt aber nicht in die Positionsschätzung ein. Die Marker-Messungen dienen dabei als Vergleichswert zur Bewertung der Beacon-Genauigkeit. Ist das Beacon zu ungenau oder stören Reflexionen im Becken zu stark, wird ohne zusätzlichen Testtag auf den Marker umgestellt. Die Grenzwerte dafür werden vor den Tests festgelegt.
+
 ### Sonar und Umgebungswahrnehmung
 
 Sonar ist vorrangig für die Umgebungswahrnehmung und spätere Kollisionsvermeidung vorgesehen.
@@ -310,7 +312,7 @@ Beispiele:
 - Welche Genauigkeit und Aktualisierungsrate werden für die einzelnen Demonstratorstufen benötigt? Maßgeblich sind der Filmabstand und der Sicherheitsabstand zum Taucher.
 - Wie genau lässt sich der Taucher ohne Sichtkontakt mit Beacon, Sonar und Bewegungsvorhersage lokalisieren?
 - Wie genau muss das Beacon sein, um den vorgesehenen Taucher bei mehreren Personen im Wasser eindeutig zuzuordnen?
-- Nach welchen Kriterien wird für den ersten Demonstrator auf den Marker als Ausweichlösung umgestellt?
+- Welche Grenzwerte für Genauigkeit und Verfügbarkeit des Beacons gelten in den Tests von Stufe 1?
 - Wie erfolgt die Wiedererkennung nach einem Trackingverlust?
 
 ### Autonomes Folgen und Aufnahmekonzept
